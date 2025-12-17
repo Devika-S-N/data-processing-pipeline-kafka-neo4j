@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka-neo4j-connector
+  labels:
+    app: kafka-neo4j-connector
+spec:
+  type: ClusterIP
+  selector:
+    app: kafka-neo4j-connector
+  ports:
+    - name: http
+      port: 8083
+      targetPort: 8083
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-neo4j-connector
+  labels:
+    app: kafka-neo4j-connector
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-neo4j-connector
+  template:
+    metadata:
+      labels:
+        app: kafka-neo4j-connector
+    spec:
+      containers:
+        - name: kafka-neo4j-connector
+          image: local-neo4j-connector:latest
+          imagePullPolicy: Never   # <— required for local image
+          ports:
+            - containerPort: 8083
+
+          command: ["/bin/sh", "-c"]
+          args:
+            - chmod +x /init.sh &&
+              /init.sh &&
+              tail -f /dev/null
+
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka-service:29092"
+            - name: NEO4J_URI
+              value: "bolt://neo4j-service:7687"
+            - name: NEO4J_USER
+              value: "neo4j"
+            - name: NEO4J_PASSWORD
+              value: "processingpipeline"

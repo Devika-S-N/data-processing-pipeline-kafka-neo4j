@@ -1,0 +1,44 @@
+# ----------------------
+# Kubernetes / Minikube
+# ----------------------
+*.log
+*.out
+
+# ----------------------
+# Kafka runtime data
+# ----------------------
+kafka-data/
+zookeeper-data/
+
+# ----------------------
+# Neo4j runtime data
+# ----------------------
+data/
+logs/
+import/
+plugins/
+
+# ----------------------
+# Python
+# ----------------------
+__pycache__/
+*.pyc
+
+# ----------------------
+# Large input files
+# ----------------------
+*.csv
+*.parquet
+*.json
+
+# ----------------------
+# Environment / secrets
+# ----------------------
+.env
+
+# ----------------------
+# OS / IDE
+# ----------------------
+.DS_Store
+.vscode/
+.idea/
